@@ -18,6 +18,7 @@ struct spinlock pid_lock;
 extern void forkret(void);
 static void wakeup1(struct proc *chan);
 static void freeproc(struct proc *p);
+uint64 count_proc(void);
 
 extern char trampoline[]; // trampoline.S
 
@@ -693,4 +694,14 @@ procdump(void)
     printf("%d %s %s", p->pid, state, p->name);
     printf("\n");
   }
+}
+
+
+uint64
+count_proc(void){
+  uint64 cnt = 0;
+  for(int i = 0; i < NPROC;  ++i){
+    if(proc[i].state != UNUSED) cnt++;
+  }
+  return cnt;
 }

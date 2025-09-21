@@ -10,6 +10,7 @@
 #include "defs.h"
 
 void freerange(void *pa_start, void *pa_end);
+uint64 freemem_size(void);
 
 extern char end[]; // first address after kernel.
                    // defined by kernel.ld.
@@ -79,4 +80,18 @@ kalloc(void)
   if(r)
     memset((char*)r, 5, PGSIZE); // fill with junk
   return (void*)r;
+}
+
+uint64
+freemem_size(void){
+  acquire(&kmem.lock);
+  uint64 size = 0;
+  struct run *r = kmem.freelist;
+  while(r){
+    size++;
+    r = r->next;
+  }
+
+  release(&kmem.lock);
+  return size * PGSIZE;;
 }
