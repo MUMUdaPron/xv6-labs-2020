@@ -1,0 +1,14 @@
+#include "kernel/types.h"
+#include "user/user.h"
+
+int
+main(int argc, char *argv[])
+{
+  if(argc != 2){
+    fprintf(2,"usage:sleep <times>\n");
+    exit(1);
+  }
+  int num_for_sleep = atoi(argv[1]);
+  sleep(num_for_sleep);
+  exit(0);
+}
